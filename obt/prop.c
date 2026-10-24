@@ -339,8 +339,7 @@ static void* convert_text_property(XTextProperty *tprop,
     const gboolean return_single = (max == 1);
     gboolean ok = FALSE;
     gchar **strlist = NULL;
-    gchar *single[1] = { NULL };
-    gchar **retlist = single; /* single is used when max == 1 */
+    gchar **retlist = NULL;
     gint i, n_strs;
 
     /* Read each string in the text property and store a pointer to it in
@@ -357,8 +356,7 @@ static void* convert_text_property(XTextProperty *tprop,
         if (ok) {
             if (max >= 0)
                 n_strs = MIN(max, n_strs);
-            if (!return_single)
-                retlist = g_new0(gchar*, n_strs+1);
+            retlist = g_new0(gchar*, n_strs+1);
             if (retlist)
                 for (i = 0; i < n_strs; ++i)
                     retlist[i] = strlist[i];
@@ -386,8 +384,7 @@ static void* convert_text_property(XTextProperty *tprop,
 
         if (max >= 0)
             n_strs = MIN(max, n_strs);
-        if (!return_single)
-            retlist = g_new0(gchar*, n_strs+1);
+        retlist = g_new0(gchar*, n_strs+1);
         if (retlist) {
             p = (gchar*)tprop->value;
             for (i = 0; i < n_strs; ++i) {
@@ -465,10 +462,12 @@ static void* convert_text_property(XTextProperty *tprop,
     }
 
     if (strlist) XFreeStringList(strlist);
-    if (return_single)
-        return retlist[0];
-    else
-        return retlist;
+    if (return_single) {
+        gchar *single = retlist[0];
+        g_free(retlist);
+        return single;
+    }
+    return retlist;
 }
 
 gboolean obt_prop_get32(Window win, Atom prop, Atom type, guint32 *ret)

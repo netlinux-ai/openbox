@@ -90,7 +90,7 @@ OB_COMPILER_FLAGS
 AC_C_CONST
 AC_C_INLINE
 
-AC_PROG_LIBTOOL
+LT_INIT
 AC_SUBST(LIBTOOL_DEPS)
 LIBTOOL="$LIBTOOL --silent"
 
@@ -126,7 +126,7 @@ AC_SUBST(XML_CFLAGS)
 AC_SUBST(XML_LIBS)
 
 AC_ARG_ENABLE(startup-notification,
-  AC_HELP_STRING(
+  AS_HELP_STRING(
     [--disable-startup-notification],
     [disable the startup notification library. [default=enabled]]
   ),
@@ -151,7 +151,7 @@ else
 fi
 
 AC_ARG_ENABLE(xcursor,
-  AC_HELP_STRING(
+  AS_HELP_STRING(
     [--disable-xcursor],
     [disable use of the X Cursor library. [default=enabled]]
   ),
@@ -176,7 +176,7 @@ else
 fi
 
 AC_ARG_ENABLE(imlib2,
-  AC_HELP_STRING(
+  AS_HELP_STRING(
     [--disable-imlib2],
     [disable use of Imlib2 image library for loading icons. [default=enabled]]
   ),
@@ -206,7 +206,7 @@ fi
 AM_CONDITIONAL(USE_IMLIB2, [test $imlib2_found = yes])
 
 AC_ARG_ENABLE(librsvg,
-  AC_HELP_STRING(
+  AS_HELP_STRING(
     [--disable-librsvg],
     [disable use of SVG image files for loading icons. [default=enabled]]
   ),

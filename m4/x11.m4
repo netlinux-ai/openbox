@@ -39,7 +39,7 @@ AC_DEFUN([X11_EXT_XKB],
   AC_REQUIRE([X11_DEVEL])
 
   AC_ARG_ENABLE([xkb],
-  AC_HELP_STRING(
+  AS_HELP_STRING(
   [--disable-xkb],
   [build without support for xkb extension [default=enabled]]),
   [USE=$enableval], [USE="yes"])
@@ -103,7 +103,7 @@ AC_DEFUN([X11_EXT_XRANDR],
   AC_REQUIRE([X11_DEVEL])
 
   AC_ARG_ENABLE([xrandr],
-  AC_HELP_STRING(
+  AS_HELP_STRING(
   [--disable-xrandr],
   [build without support for xrandr extension [default=enabled]]),
   [USE=$enableval], [USE="yes"])
@@ -168,7 +168,7 @@ AC_DEFUN([X11_EXT_SHAPE],
   AC_REQUIRE([X11_DEVEL])
 
   AC_ARG_ENABLE([xshape],
-  AC_HELP_STRING(
+  AS_HELP_STRING(
   [--disable-xshape],
   [build without support for xshape extension [default=enabled]]),
   [USE=$enableval], [USE="yes"])
@@ -231,7 +231,7 @@ AC_DEFUN([X11_EXT_XINERAMA],
   AC_REQUIRE([X11_DEVEL])
 
   AC_ARG_ENABLE([xinerama],
-  AC_HELP_STRING(
+  AS_HELP_STRING(
   [--disable-xinerama],
   [build without support for xinerama [default=enabled]]),
   [USE=$enableval], [USE="yes"])
@@ -290,7 +290,7 @@ AC_DEFUN([X11_EXT_SYNC],
   AC_REQUIRE([X11_DEVEL])
 
   AC_ARG_ENABLE([xsync],
-  AC_HELP_STRING(
+  AS_HELP_STRING(
   [--disable-xsync],
   [build without support for xsync extension [default=enabled]]),
   [USE=$enableval], [USE="yes"])
@@ -404,7 +404,7 @@ AC_DEFUN([X11_SM],
   AC_REQUIRE([X11_DEVEL])
 
   AC_ARG_ENABLE([session-management],
-  AC_HELP_STRING(
+  AS_HELP_STRING(
   [--disable-session-management],
   [build without support for session managers [default=enabled]]),
   [SM=$enableval], [SM="yes"])

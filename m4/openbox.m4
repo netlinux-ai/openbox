@@ -8,23 +8,23 @@ AC_DEFUN([OB_DEBUG],
     AC_MSG_CHECKING([build type])
 
     AC_ARG_ENABLE([strict-ansi],
-    AC_HELP_STRING([--enable-strict-ansi],[Enable strict ANSI compliance build [[default=no]]]),
+    AS_HELP_STRING([--enable-strict-ansi],[Enable strict ANSI compliance build [[default=no]]]),
     [STRICT=$enableval], [STRICT="no"])
 
     AC_ARG_ENABLE([super-warnings],
-    AC_HELP_STRING([--enable-super-warnings],[Enable extra compiler warnings [[default=no]]]),
+    AS_HELP_STRING([--enable-super-warnings],[Enable extra compiler warnings [[default=no]]]),
     [SUPERWARN=$enableval], [SUPERWARN="no"])
 
     AC_ARG_ENABLE([debug],
-    AC_HELP_STRING([--enable-debug],[build a debug version [[default=no]]]),
+    AS_HELP_STRING([--enable-debug],[build a debug version [[default=no]]]),
     [DEBUG=$enableval], [DEBUG="no"])
 
     AC_ARG_ENABLE([gprof],
-    AC_HELP_STRING([--enable-gprof],[Enable gprof profiling output [[default=no]]]),
+    AS_HELP_STRING([--enable-gprof],[Enable gprof profiling output [[default=no]]]),
     [PROF=$enableval], [PROF="no"])
 
     AC_ARG_ENABLE([gprof-libc],
-    AC_HELP_STRING([--enable-gprof-libc],[Link against libc with profiling support [[default=no]]]),
+    AS_HELP_STRING([--enable-gprof-libc],[Link against libc with profiling support [[default=no]]]),
     [PROFLC=$enableval], [PROFLC="no"])
 
     if test "$PROFLC" = "yes"; then
@@ -112,7 +112,7 @@ AC_DEFUN([OB_COMPILER_FLAGS],
 AC_DEFUN([OB_NLS],
 [
     AC_ARG_ENABLE([nls],
-    AC_HELP_STRING([--enable-nls],[Enable NLS translations [[default=yes]]]),
+    AS_HELP_STRING([--enable-nls],[Enable NLS translations [[default=yes]]]),
     [NLS=$enableval], [NLS="yes"])
 
     if test "$NLS" = yes; then

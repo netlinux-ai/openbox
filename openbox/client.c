@@ -1400,10 +1400,11 @@ static void client_get_shaped(ObClient *self)
 #ifdef ShapeInput
         { /* when some smart people added ShapeInput they forgot to update XShapeQueryExtents or
              add a new one for input shapes, so we get to do this instead, yay! */
-            int nrects, ordering;
+            int nrects = 0, ordering = 0;
             XRectangle *input_rect = XShapeGetRectangles(obt_display, self->window,
                                                          ShapeInput, &nrects, &ordering);
-            if (nrects == 1 && input_rect->width == self->area.width &&
+            /* NULL if the window was destroyed while we were managing it */
+            if (input_rect && nrects == 1 && input_rect->width == self->area.width &&
                                input_rect->height == self->area.height &&
                                /* openbox sets the border width of client windows to 0 */
                                input_rect->x == 0 && input_rect->y == 0) {

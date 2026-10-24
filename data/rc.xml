@@ -42,7 +42,7 @@
                   'Active' - where the active window is -->
   </placement>
   <theme>
-    <name>Bear2-Graham</name>
+    <name>Clearlooks</name>
     <titleLayout>NDOYLSIMC</titleLayout>
     <!--
       available characters are NDLSIMCOY, each can occur at most once.
@@ -56,9 +56,9 @@
       O: open the configuration manager (see configManagerCommand below).
       Y: change the window's layer (always on top/normal/always on bottom).
   -->
-    <configManagerCommand>/Data/obconf/src/obconf</configManagerCommand>
+    <configManagerCommand>obconf</configManagerCommand>
     <!-- command line run when the 'O' titlebar button is clicked. -->
-    <themeEditorCommand>/Data/obtheme/_local-install/bin/obtheme</themeEditorCommand>
+    <themeEditorCommand>obtheme</themeEditorCommand>
     <!-- command line run when the 'Edit Theme' button is clicked in obconf. -->
     <keepBorder>no</keepBorder>
     <animateIconify>no</animateIconify>

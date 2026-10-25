@@ -61,13 +61,13 @@ int main () {
         case ButtonPress:
             printf("button press\n");
             printf("type        : %d\n", report.xbutton.type);
-            printf("serial      : %d\n", report.xbutton.serial);
+            printf("serial      : %lu\n", report.xbutton.serial);
             printf("send_event  : %d\n", report.xbutton.send_event);
-            printf("display     : 0x%x\n", report.xbutton.display);
-            printf("window      : 0x%x\n", report.xbutton.window);
-            printf("root        : 0x%x\n", report.xbutton.root);
-            printf("subwindow   : 0x%x\n", report.xbutton.subwindow);
-            printf("time        : %d\n", report.xbutton.time);
+            printf("display     : %p\n", report.xbutton.display);
+            printf("window      : 0x%lx\n", report.xbutton.window);
+            printf("root        : 0x%lx\n", report.xbutton.root);
+            printf("subwindow   : 0x%lx\n", report.xbutton.subwindow);
+            printf("time        : %lu\n", report.xbutton.time);
             printf("x, y        : %d, %d\n", report.xbutton.x,
                    report.xbutton.y);
             printf("rootx, rooty: %d, %d\n", report.xbutton.x_root,
@@ -80,13 +80,13 @@ int main () {
         case MotionNotify:
             printf("motion\n");
             printf("type        : %d\n", report.xmotion.type);
-            printf("serial      : %d\n", report.xmotion.serial);
+            printf("serial      : %lu\n", report.xmotion.serial);
             printf("send_event  : %d\n", report.xmotion.send_event);
-            printf("display     : 0x%x\n", report.xmotion.display);
-            printf("window      : 0x%x\n", report.xmotion.window);
-            printf("root        : 0x%x\n", report.xmotion.root);
-            printf("subwindow   : 0x%x\n", report.xmotion.subwindow);
-            printf("time        : %d\n", report.xmotion.time);
+            printf("display     : %p\n", report.xmotion.display);
+            printf("window      : 0x%lx\n", report.xmotion.window);
+            printf("root        : 0x%lx\n", report.xmotion.root);
+            printf("subwindow   : 0x%lx\n", report.xmotion.subwindow);
+            printf("time        : %lu\n", report.xmotion.time);
             printf("x, y        : %d, %d\n", report.xmotion.x,
                    report.xmotion.y);
             printf("rootx, rooty: %d, %d\n", report.xmotion.x_root,
@@ -125,10 +125,10 @@ int main () {
             }
             printf("focusin\n");
             printf("type      : %d\n", report.xfocus.type);
-            printf("serial    : %d\n", report.xfocus.serial);
+            printf("serial    : %lu\n", report.xfocus.serial);
             printf("send_event: %d\n", report.xfocus.send_event);
-            printf("display   : 0x%x\n", report.xfocus.display);
-            printf("window    : 0x%x\n", report.xfocus.window);
+            printf("display   : %p\n", report.xfocus.display);
+            printf("window    : 0x%lx\n", report.xfocus.window);
             printf("mode      : %s\n", mode);
             printf("detail    : %s\n", detail);
             printf("---\n");
@@ -153,10 +153,10 @@ int main () {
             }
             printf("focusout\n");
             printf("type      : %d\n", report.xfocus.type);
-            printf("serial    : %d\n", report.xfocus.serial);
+            printf("serial    : %lu\n", report.xfocus.serial);
             printf("send_event: %d\n", report.xfocus.send_event);
-            printf("display   : 0x%x\n", report.xfocus.display);
-            printf("window    : 0x%x\n", report.xfocus.window);
+            printf("display   : %p\n", report.xfocus.display);
+            printf("window    : 0x%lx\n", report.xfocus.window);
             printf("mode      : %s\n", mode);
             printf("detail    : %s\n", detail);
             printf("---\n");
@@ -181,10 +181,10 @@ int main () {
             }
             printf("enternotify\n");
             printf("type      : %d\n", report.xcrossing.type);
-            printf("serial    : %d\n", report.xcrossing.serial);
+            printf("serial    : %lu\n", report.xcrossing.serial);
             printf("send_event: %d\n", report.xcrossing.send_event);
-            printf("display   : 0x%x\n", report.xcrossing.display);
-            printf("window    : 0x%x\n", report.xcrossing.window);
+            printf("display   : %p\n", report.xcrossing.display);
+            printf("window    : 0x%lx\n", report.xcrossing.window);
             printf("mode      : %s\n", mode);
             printf("detail    : %s\n", detail);
             printf("---\n");
@@ -209,10 +209,10 @@ int main () {
             }
             printf("leavenotify\n");
             printf("type      : %d\n", report.xcrossing.type);
-            printf("serial    : %d\n", report.xcrossing.serial);
+            printf("serial    : %lu\n", report.xcrossing.serial);
             printf("send_event: %d\n", report.xcrossing.send_event);
-            printf("display   : 0x%x\n", report.xcrossing.display);
-            printf("window    : 0x%x\n", report.xcrossing.window);
+            printf("display   : %p\n", report.xcrossing.display);
+            printf("window    : 0x%lx\n", report.xcrossing.window);
             printf("mode      : %s\n", mode);
             printf("detail    : %s\n", detail);
             printf("---\n");

@@ -61,7 +61,7 @@ int main () {
             printf("exposed\n");
             break;
         case GravityNotify:
-            printf("gravity notify event 0x%x window 0x%x x %d y %d\n",
+            printf("gravity notify event 0x%lx window 0x%lx x %d y %d\n",
                    report.xgravity.event, report.xgravity.window,
                    report.xgravity.x, report.xgravity.y);
             break;

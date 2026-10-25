@@ -219,7 +219,7 @@ int main(int argc, char **argv)
             break;
         }
         /*------------------------------------ report the result */
-        printf("image[%d] %ux%u %lu\n", j, w, h, c);
+        printf("image[%d] %ux%u %u\n", j, w, h, c);
     }
 
     win = XCreateSimpleWindow(d, RootWindow(d, s), 0, 0, winw, winh,

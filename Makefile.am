@@ -21,7 +21,7 @@ AUTOMAKE_OPTIONS = subdir-objects foreign
 
 ACLOCAL_AMFLAGS = -I m4
 
-INCLUDES = -I.
+AM_CPPFLAGS = -I.
 
 check_PROGRAMS = \
 	obrender/rendertest

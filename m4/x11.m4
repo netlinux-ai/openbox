@@ -54,17 +54,16 @@ AC_DEFUN([X11_EXT_XKB],
 
     AC_CHECK_LIB([X11], [XkbBell],
       AC_MSG_CHECKING([for X11/XKBlib.h])
-      AC_TRY_LINK(
-      [
+      AC_LINK_IFELSE(
+      [AC_LANG_PROGRAM([
         #include <X11/Xlib.h>
         #include <X11/Xutil.h>
         #include <X11/XKBlib.h>
-      ],
-      [
+      ],[
         Display *d;
         Window w;
         XkbBell(d, w, 0, 0);
-      ],
+      ])],
       [
         AC_MSG_RESULT([yes])
         XKB="yes"
@@ -118,18 +117,17 @@ AC_DEFUN([X11_EXT_XRANDR],
 
     AC_CHECK_LIB([Xrandr], [XRRSelectInput],
       AC_MSG_CHECKING([for X11/extensions/Xrandr.h])
-      AC_TRY_LINK(
-      [
+      AC_LINK_IFELSE(
+      [AC_LANG_PROGRAM([
         #include <X11/Xlib.h>
         #include <X11/extensions/Xrandr.h>
-      ],
-      [
+      ],[
         Display *d;
         Drawable r;
         int i;
         XRRQueryExtension(d, &i, &i);
         XRRGetScreenInfo(d, r);
-      ],
+      ])],
       [
         AC_MSG_RESULT([yes])
         XRANDR="yes"
@@ -183,15 +181,14 @@ AC_DEFUN([X11_EXT_SHAPE],
 
     AC_CHECK_LIB([Xext], [XShapeCombineShape],
       AC_MSG_CHECKING([for X11/extensions/shape.h])
-      AC_TRY_LINK(
-      [
+      AC_LINK_IFELSE(
+      [AC_LANG_PROGRAM([
         #include <X11/Xlib.h>
         #include <X11/Xutil.h>
         #include <X11/extensions/shape.h>
-      ],
-      [
+      ],[
         long foo = ShapeSet;
-      ],
+      ])],
       [
         AC_MSG_RESULT([yes])
         SHAPE="yes"
@@ -247,14 +244,13 @@ AC_DEFUN([X11_EXT_XINERAMA],
     AC_CHECK_LIB([Xinerama], [XineramaQueryExtension],
     [
       AC_MSG_CHECKING([for X11/extensions/Xinerama.h])
-      AC_TRY_LINK(
-      [
+      AC_LINK_IFELSE(
+      [AC_LANG_PROGRAM([
         #include <X11/Xlib.h>
         #include <X11/extensions/Xinerama.h>
-      ],
-      [
+      ],[
         XineramaScreenInfo foo;
-      ],
+      ])],
       [
         AC_MSG_RESULT([yes])
         XINERAMA="yes"
@@ -305,15 +301,14 @@ AC_DEFUN([X11_EXT_SYNC],
 
     AC_CHECK_LIB([Xext], [XSyncInitialize],
       AC_MSG_CHECKING([for X11/extensions/sync.h])
-      AC_TRY_LINK(
-      [
+      AC_LINK_IFELSE(
+      [AC_LANG_PROGRAM([
         #include <X11/Xlib.h>
         #include <X11/Xutil.h>
         #include <X11/extensions/sync.h>
-      ],
-      [
+      ],[
         XSyncValueType foo;
-      ],
+      ])],
       [
         AC_MSG_RESULT([yes])
         SYNC="yes"
@@ -360,14 +355,13 @@ AC_DEFUN([X11_EXT_AUTH],
 
   AC_CHECK_LIB([Xau], [XauReadAuth],
     AC_MSG_CHECKING([for X11/Xauth.h])
-    AC_TRY_LINK(
-    [
+    AC_LINK_IFELSE(
+    [AC_LANG_PROGRAM([
       #include <X11/Xlib.h>
       #include <X11/Xutil.h>
       #include <X11/Xauth.h>
-    ],
-    [
-    ],
+    ],[
+    ])],
     [
       AC_MSG_RESULT([yes])
       AUTH="yes"

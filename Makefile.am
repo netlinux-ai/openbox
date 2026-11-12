@@ -81,7 +81,11 @@ obrender_libobrender_la_CPPFLAGS = \
 	$(LIBRSVG_CFLAGS) \
 	-DG_LOG_DOMAIN=\"ObRender\" \
 	-DDEFAULT_THEME=\"$(theme)\"
+# -no-relink: libobrender links the build-tree obt/libobt.la. Without this,
+# libtool relinks it at 'make install' ("libtool: warning: relinking ..."),
+# which is not needed: the loader finds the installed libobt by soname.
 obrender_libobrender_la_LDFLAGS = \
+	-no-relink \
 	-version-info $(RR_CURRENT):$(RR_REVISION):$(RR_AGE)
 obrender_libobrender_la_LIBADD = \
 	obt/libobt.la \

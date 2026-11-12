@@ -64,7 +64,17 @@ RrInstance* RrInstanceNew (Display *display, gint screen)
     definst->depth = DefaultDepth(display, screen);
     definst->visual = DefaultVisual(display, screen);
     definst->colormap = DefaultColormap(display, screen);
+    /* pango_xft_get_context() is deprecated in Pango, but all text drawing
+     * here goes through Xft (font.c), so the Xft context is still required.
+     * Only this call is exempted from the warning. */
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif
     definst->pango = pango_xft_get_context(display, screen);
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC diagnostic pop
+#endif
 
     definst->pseudo_colors = NULL;
 

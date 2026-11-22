@@ -81,10 +81,15 @@ obrender_libobrender_la_CPPFLAGS = \
 	$(LIBRSVG_CFLAGS) \
 	-DG_LOG_DOMAIN=\"ObRender\" \
 	-DDEFAULT_THEME=\"$(theme)\"
+# libobt is passed to the linker as the built shared object, not as
+# obt/libobt.la: a .la dependency on the build tree makes libtool relink
+# libobrender at 'make install'. The consumers (openbox, rendertest, the
+# unit tests) link libobt.la themselves, so nothing else changes.
 obrender_libobrender_la_LDFLAGS = \
-	-version-info $(RR_CURRENT):$(RR_REVISION):$(RR_AGE)
+	-version-info $(RR_CURRENT):$(RR_REVISION):$(RR_AGE) \
+	-Wl,$(abs_top_builddir)/obt/.libs/libobt.so
+obrender_libobrender_la_DEPENDENCIES = obt/libobt.la
 obrender_libobrender_la_LIBADD = \
-	obt/libobt.la \
 	$(X_LIBS) \
 	$(PANGO_LIBS) \
 	$(GLIB_LIBS) \
